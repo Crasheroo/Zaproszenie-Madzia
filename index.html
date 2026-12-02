@@ -1,190 +1,167 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zaproszenie</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dla Ciebie</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Cinzel:wght@600&family=Lora:ital,wght@0,400;1,400&display=swap">
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  background: linear-gradient(135deg, #fff5f9, #fbb6d9);
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  overflow-x: hidden;
-}
-
-.container {
-  width: 100%;
-  max-width: 500px;
-  background: linear-gradient(135deg, #fff5f9, #fbb6d9);
-  border-radius: 20px;
-  padding: 40px 20px;
-  box-shadow: 0 10px 40px rgba(217, 70, 166, 0.15);
-}
-
-.screen { display: none; text-align: center; padding: 40px 20px; }
-.screen.active { display: block; animation: fadeIn 0.3s ease; }
-
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-.emoji-big { font-size: 32px; margin-bottom: 20px; }
-
-h1 {
-  font-size: 28px;
-  font-weight: 600;
-  color: #d946a6;
-  margin-bottom: 20px;
-  line-height: 1.3;
-}
-
-.description {
-  font-size: 17px;
-  color: #c084fc;
-  line-height: 1.5;
-  margin-bottom: 20px;
-}
-
-.emoji-decoration { font-size: 40px; margin-bottom: 20px; }
-
-.button-group {
-  display: flex;
-  gap: 20px;
-  justify-content: center;
-  align-items: center;
-  margin-top: 40px;
-  min-height: 60px;
-}
-
-.btn-yes {
-  padding: 16px 48px;
-  font-size: 18px;
-  font-weight: 600;
-  color: #fff;
-  background: linear-gradient(135deg, #f973b1, #d946a6);
-  border: none;
-  border-radius: 30px;
-  cursor: pointer;
-  box-shadow: 0 4px 15px rgba(217, 70, 166, 0.3);
-  transition: all 0.3s ease;
-  position: relative;
-  z-index: 10;
-}
-.btn-yes:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(217, 70, 166, 0.4); }
-.btn-yes:active { transform: scale(0.98); }
-
-.btn-no {
-  padding: 16px 48px;
-  font-size: 18px;
-  font-weight: 600;
-  color: #d946a6;
-  background: #fff5f9;
-  border: 2px solid #f5b6d9;
-  border-radius: 30px;
-  cursor: not-allowed;
-  position: relative;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-}
-.btn-no.dodging {
-  position: fixed;
-  z-index: 20;
-  transition: left 0.15s ease-out, top 0.15s ease-out;
-}
-
-.emoji-pulse { font-size: 60px; margin-bottom: 20px; animation: pulse 2s infinite; }
-@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
-
-.final-text {
-  font-size: 18px;
-  color: #4a1728;
-  line-height: 1.6;
-  margin: 20px 0 30px;
-  background: #fff5f9;
-  border-radius: 16px;
-  padding: 20px;
-}
-.final-emoji { font-size: 40px; }
+:root{--bg:#0b070d;--card:rgba(30,16,36,.55);--line:rgba(190,120,170,.3);--rose:#d9779b;--soft:#e9d3de;--mute:#a98fa0;
+color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html.on{scroll-snap-type:y mandatory}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--soft);font-family:Lora,Georgia,serif;font-size:17px;line-height:1.6}
+body{background:radial-gradient(ellipse at 50% 0%,#2a1230 0%,var(--bg) 60%) fixed;min-height:100%}
+body:after{content:"";position:fixed;inset:0;box-shadow:inset 0 0 170px 50px #000;pointer-events:none;z-index:3}
+h1,h2{font-family:"Pirata One",Georgia,serif;font-weight:400;margin:0}
+#intro{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:5;transition:opacity 1s,transform 1s;background:radial-gradient(ellipse at 50% 40%,#2a1230,var(--bg) 70%)}
+#intro.out{opacity:0;transform:scale(1.06);pointer-events:none}
+#intro h1{font-size:clamp(38px,10vw,76px);letter-spacing:.02em;color:var(--rose);text-shadow:0 0 28px rgba(217,119,155,.45);line-height:1.25;position:relative;z-index:2}
+.reveal{overflow:hidden;margin-top:6px;position:relative;z-index:1}
+.reveal p{margin:0;font-style:italic;font-size:clamp(22px,4.5vw,32px);color:var(--soft);transform:translateY(-110%);opacity:0;animation:slide 6s 3.5s ease-in-out forwards}
+@keyframes slide{to{transform:none;opacity:1}}
+#next{margin-top:34px;padding:12px 38px;font:600 18px Cinzel,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);background:transparent;border:1px solid var(--rose);border-radius:40px;cursor:pointer;opacity:0;animation:fade 2s 10s forwards;transition:background .3s,box-shadow .3s}
+#next:hover{background:rgba(217,119,155,.18);box-shadow:0 0 22px rgba(217,119,155,.4)}
+@keyframes fade{to{opacity:1}}
+.fl{position:fixed;top:-8vh;font-size:22px;opacity:.45;animation:fall linear infinite;pointer-events:none;z-index:1}
+@keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}
+.bat{position:fixed;left:0;z-index:1;pointer-events:none;opacity:.8;filter:drop-shadow(0 0 6px rgba(217,119,155,.4))}
+.bat i{display:block;font-style:normal;animation:flap ease-in-out infinite alternate}
+@keyframes flap{from{transform:translateY(-14px) rotate(-8deg)}to{transform:translateY(14px) rotate(8deg)}}
+@keyframes flyR{from{transform:translateX(-12vw)}to{transform:translateX(112vw)}}
+@keyframes flyL{from{transform:translateX(112vw) scaleX(-1)}to{transform:translateX(-12vw) scaleX(-1)}}
+#main{display:none;position:relative;z-index:2}
+#main.on{display:block;animation:fade 1.2s forwards;opacity:0}
+.slide{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 22px 100px;scroll-snap-align:start;scroll-snap-stop:always}
+.card{width:min(92vw,420px);background:var(--card);border:1px solid var(--line);border-radius:140px 140px 8px 8px / 70px 70px 8px 8px;padding:54px 28px 38px;backdrop-filter:blur(6px);opacity:0;transition:opacity .9s;box-shadow:0 0 40px rgba(217,119,155,.1)}
+.v .card{opacity:1}
+.ic{font-size:60px;line-height:1.2;opacity:0;transform:scale(.4);filter:drop-shadow(0 0 10px rgba(217,119,155,.5))}
+.ic.pop{animation:pop .8s forwards}
+@keyframes pop{60%{transform:scale(1.15)}to{opacity:1;transform:none}}
+h3{font-family:Cinzel,Georgia,serif;font-weight:600;letter-spacing:.05em;font-size:22px;color:var(--rose);margin:14px 0 12px}
+.card p{margin:0;font-size:19px}
+.slide h2{font-size:clamp(42px,11vw,68px);color:var(--rose);text-shadow:0 0 24px rgba(217,119,155,.4);margin-top:8px}
+.end{font-family:"Pirata One",Georgia,serif;font-size:clamp(30px,7vw,46px);line-height:1.35;color:var(--rose);max-width:640px;text-shadow:0 0 22px rgba(217,119,155,.4)}
+.h{visibility:hidden}
+#gift{margin-top:18px;background:none;border:0;padding:0;cursor:pointer;opacity:0;transform:scale(.2);pointer-events:none;color:var(--rose);font:600 12px Cinzel,serif;letter-spacing:.25em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:4px}
+#gift.show{animation:gpop .9s cubic-bezier(.3,1.6,.5,1) forwards;pointer-events:auto}
+@keyframes gpop{to{opacity:1;transform:none}}
+#gift svg{width:112px;height:112px;overflow:visible;filter:drop-shadow(0 0 14px rgba(217,119,155,.55));animation:wig 3.2s ease-in-out 1.2s infinite}
+#gift.open svg{animation:none}
+#gift span{animation:dim 2s ease-in-out infinite}
+#gift.open span{animation:none;opacity:0}
+@keyframes dim{50%{opacity:.4}}
+@keyframes wig{0%,55%,100%{transform:rotate(0)}60%{transform:rotate(-7deg)}66%{transform:rotate(7deg)}72%{transform:rotate(-5deg)}78%{transform:rotate(5deg)}84%{transform:rotate(0)}}
+#lid{transform-box:fill-box;transform-origin:left bottom;transition:transform .9s cubic-bezier(.3,1.4,.5,1)}
+#gift.open #lid{transform:rotate(-42deg)}
+#inner{opacity:0;transition:opacity .6s}
+#gift.open #inner{opacity:.9}
+#note{margin-top:14px;width:min(92vw,380px);background:linear-gradient(135deg,#ead9ae,#cfb480 60%,#dcc696);color:#3b2118;border:1px solid #8b6a3c;border-radius:6px 14px 8px 12px/12px 6px 14px 8px;padding:16px 22px 18px;font-family:"Pirata One",Georgia,serif;font-size:23px;line-height:1.3;opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s;box-shadow:inset 0 0 34px rgba(110,70,25,.55),0 0 30px rgba(217,119,155,.2)}
+#note:after{content:"";display:block;width:26px;height:26px;border-radius:50%;margin:10px auto 0;background:radial-gradient(circle at 35% 35%,#c4506f,#7a1f3a);box-shadow:0 2px 6px rgba(0,0,0,.5)}
+#note .typing .t:after{color:#7a1f3a}
+#note.on{opacity:1;transform:none}
+#note p{margin:0}
+.typing .t:after{content:"\258E";display:inline-block;width:0;overflow:visible;white-space:nowrap;color:var(--rose);animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#hint{position:fixed;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom,0px));text-align:center;z-index:4;color:var(--rose);font:600 12px Cinzel,serif;letter-spacing:.25em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .6s;cursor:pointer;background:none;border:0}
+#hint.on{opacity:.9;pointer-events:auto}
+#hint i{display:block;font-style:normal;font-size:26px;line-height:1;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(7px)}}
 </style>
 </head>
 <body>
-
-<div class="container">
-
-  <!-- Ekran 1 -->
-  <div class="screen screen1 active">
-    <div class="emoji-big">🌸 🐕 🌺</div>
-    <h1>Czy w niedzielę kontynuujemy spotkanie u nas na Radwańskiej?</h1>
-    <p class="description">Potrzebna odpowiedź na piątek, aby poczynić pewne sprawy</p>
-    <div class="emoji-decoration">🌼🌻🐌🌷</div>
-    <div class="button-group">
-      <button class="btn-yes" onclick="goToScreen(2)">Tak 🐕</button>
-      <button class="btn-no" id="noBtn" type="button">Nie</button>
-    </div>
-  </div>
-
-  <!-- Ekran 2 -->
-  <div class="screen screen2">
-    <div class="emoji-pulse">🌸 🐕 🌸</div>
-    <h1>Super! 🌻</h1>
-    <p class="final-text">
-      W takim razie randka będzie w niedzielę. Będzie to obiad niespodzianka, którego wcześniej nigdy nie robiłem, ale może ci zasmakuje! Dalsza część randki będzie niespodzianką. 🌺
-    </p>
-    <div class="final-emoji">🌼 🐕 🌻 🐕 🌼</div>
-  </div>
-
+<div id="intro">
+  <h1>Wszystkiego najlepszego kochanie</h1>
+  <div class="reveal"><p>myślałaś, że to wszystko?</p></div>
+  <button id="next" type="button">Dalej</button>
 </div>
+<main id="main"></main>
+<template id="endtpl"><button id="gift" type="button" aria-label="Otwórz prezent"><svg viewBox="0 0 120 120"><ellipse id="inner" cx="60" cy="58" rx="36" ry="12" fill="#ffd9a0"/><g id="box"><rect x="18" y="58" width="84" height="48" rx="3" fill="#2b1722" stroke="#8c5a70" stroke-width="1.5"/><rect x="32" y="58" width="7" height="48" fill="#5a3a4c"/><rect x="81" y="58" width="7" height="48" fill="#5a3a4c"/><rect x="18" y="98" width="84" height="8" fill="#5a3a4c"/></g><g id="lid"><path d="M18 58V46Q18 26 60 26Q102 26 102 46V58Z" fill="#3a2030" stroke="#8c5a70" stroke-width="1.5"/><path d="M32 33V58H39V30ZM81 30V58H88V33Z" fill="#5a3a4c"/><path d="M60 14L54 27H66Z" fill="#d9779b"/><circle cx="60" cy="58" r="8" fill="#d9779b" stroke="#7a1f3a" stroke-width="2"/><path d="M60 54a2.6 2.6 0 0 0-1.6 4.7L57.5 63h5l-.9-4.3A2.6 2.6 0 0 0 60 54Z" fill="#2b1722"/></g></svg><span>otwórz</span></button><div id="note"><p></p></div></template>
+<button id="hint" type="button">przewiń<i>⌄</i></button>
 
 <script>
-const noBtn = document.getElementById('noBtn');
-
-function dodge() {
-  const w = noBtn.offsetWidth;
-  const h = noBtn.offsetHeight;
-  const margin = 10;
-  const maxX = window.innerWidth - w - margin;
-  const maxY = window.innerHeight - h - margin;
-  const rect = noBtn.getBoundingClientRect();
-
-  let x, y, tries = 0;
-  // losuj miejsce wyraźnie oddalone od obecnego
-  do {
-    x = margin + Math.random() * Math.max(maxX - margin, 0);
-    y = margin + Math.random() * Math.max(maxY - margin, 0);
-    tries++;
-  } while (Math.hypot(x - rect.left, y - rect.top) < 120 && tries < 20);
-
-  noBtn.classList.add('dodging');
-  noBtn.style.left = x + 'px';
-  noBtn.style.top = y + 'px';
-}
-
-// Przycisk "Nie" nie da się kliknąć - ucieka przed myszką i palcem
-['mouseenter', 'mouseover', 'pointerenter', 'pointerdown', 'touchstart', 'focus'].forEach(evt => {
-  noBtn.addEventListener(evt, e => {
-    e.preventDefault();
-    dodge();
-  }, { passive: false });
-});
-
-noBtn.addEventListener('click', e => {
-  e.preventDefault();
-  e.stopImmediatePropagation();
-  dodge();
-});
-
-function goToScreen(n) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.querySelector('.screen' + n).classList.add('active');
-  noBtn.style.display = 'none';
-  window.scrollTo(0, 0);
-}
+var a=[
+["🤝","Zawsze pomagasz","Pomogłaś mi w naprawdę trudnych momentach i serio jestem Ci za to wdzięczny."],
+["🐾","Kochana","Dbasz o zwierzaki i o mnie tak, jak nikt wcześniej. Mam szczęście."],
+["💎","Wartościowa","Każda chwila z Tobą jest świetna, nawet jak robimy totalnie nic."],
+["🌙","Mój spokój","Przy Tobie mogę być sobą i zawsze wiem, że mam do kogo wrócić."],
+["🌹","Piękna","I nie chodzi tylko o wygląd. Widać to w tym, jak podchodzisz do ludzi i zwierzaków."],
+["☀️","Rozjaśniasz dni","Nawet kiedy dzień jest do bani, wystarczy, że jesteś obok, i od razu lepiej."],
+["🦋","Wyjątkowa","Drugiej takiej nie ma i cieszę się, że trafiłem akurat na Ciebie."],
+["🕊️","Wyciszasz mnie","Nawet jak wszystko wokół jest chaotyczne, z Tobą jakoś się uspokaja."],
+["💪","Silna","Ogarniasz rzeczy, które niejednego by przerosły, a jeszcze masz siłę wspierać mnie."],
+["🍃","Cierpliwa","Znosisz moje humory i gadanie o pracy i nigdy nie dajesz odczuć, że to za dużo. Respekt."],
+["🎁","Uważna","Wyłapujesz rzeczy, które inni by przeoczyli, i pamiętasz o drobiazgach, które dużo dla mnie znaczą."],
+["🌻","Dobra do szpiku","Naprawdę zależy Ci na ludziach i zwierzakach dookoła. To rzadkość i strasznie to w Tobie cenię."]
+];
+var b=[
+["🌮","Gotowanie razem","Taco nie muszę opisywać, każdy wie, jakie jest dobre."],
+["🦜","Papugarnia","Niby prosta sprawa, a było tam świetnie i bardzo mi się podobało."],
+["🕯️","Horrory","Pokazałaś mi horrory, które teraz uwielbiam, choć wcześniej za nimi nie przepadałem."],
+["🏔️","Wyjazd w góry","Brakowało mi takiego wyjazdu, i to jeszcze z osobą, którą chcę mieć przy sobie do końca życia."],
+["🛋️","Zwykłe wieczory","Kanapa, brak planów i Ty. Dla mnie to najlepszy wieczór."],
+["😂","Wspólny śmiech","Rozbawiasz mnie jak mało kto i uwielbiam, jak razem się śmiejemy."],
+["🥀","Dalej będzie więcej","Tych wspólnych chwil będzie jeszcze mnóstwo i nie mogę się doczekać."]
+];
+var NOTE="Mam nadzieję, że kwiaty się podobają. Myślę, że główny prezent będzie też fajny i przydatny.",main=document.getElementById("main"),hint=document.getElementById("hint"),slides=[];
+function ghost(el,t){el.innerHTML='<span class="h"></span>';el.firstChild.textContent=t}
+function add(d){
+  var s=document.createElement("section");s.className="slide";s._d=d;
+  if(d.k=="tile"){s.innerHTML='<div class="card"><div class="ic"></div><h3></h3><p></p></div>';ghost(s.querySelector("p"),d.d);ghost(s.querySelector("h3"),d.t)}
+  else if(d.k=="sec"){s.innerHTML='<div class="ic"></div><h2></h2>';ghost(s.querySelector("h2"),d.t)}
+  else{s.innerHTML='<div class="end"></div>'+document.getElementById("endtpl").innerHTML;ghost(s.firstChild,d.t);ghost(s.querySelector("#note p"),NOTE)}
+  if(d.i)s.querySelector(".ic").textContent=d.i;
+  main.appendChild(s);slides.push(s)}
+add({k:"sec",i:"🥀",t:"Jaka jesteś"});
+a.forEach(function(x){add({k:"tile",i:x[0],t:x[1],d:x[2]})});
+add({k:"sec",i:"🦇",t:"Nasze chwile"});
+b.forEach(function(x){add({k:"tile",i:x[0],t:x[1],d:x[2]})});
+add({k:"end",t:"Wszystkiego, co sobie życzysz. Jesteś najlepszą osobą na świecie. Kocham Cię. 🌹"});
+var last=slides[slides.length-1];
+function type(el,text,sp,cb){
+  var c=Array.from(text),i=0;el.innerHTML='<span class="t"></span><span class="h"></span>';
+  var t=el.firstChild,h=el.lastChild;el.classList.add("typing");
+  (function s(){i++;t.textContent=c.slice(0,i).join("");h.textContent=c.slice(i).join("");
+    if(i<c.length)setTimeout(s,sp);else{el.classList.remove("typing");if(cb)cb()}})()}
+function run(s){
+  var d=s._d,ic=s.querySelector(".ic"),ti=s.querySelector("h2,h3,.end"),p=s.querySelector(".card p");
+  s.classList.add("v");if(ic)ic.classList.add("pop");
+  setTimeout(function(){type(ti,d.t,d.k=="end"?55:d.k=="sec"?80:60,function(){if(p)type(p,d.d,30);else if(d.k=="end")showGift()})},800)}
+function obs(){
+  if(!("IntersectionObserver" in window)){slides.forEach(function(s){s.classList.add("v");var ic=s.querySelector(".ic");if(ic)ic.classList.add("pop");ghost(s.querySelector("h2,h3,.end"),s._d.t);s.querySelector("h2,h3,.end").firstChild.className="";var p=s.querySelector(".card p");if(p){p.textContent=s._d.d}});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting&&!e.target._r){e.target._r=1;run(e.target)}
+    if(e.target===last)hint.classList.toggle("on",!e.isIntersecting)})},{threshold:.55});
+  slides.forEach(function(s){io.observe(s)})}
+hint.onclick=function(){window.scrollBy({top:window.innerHeight,behavior:"smooth"})};
+document.getElementById("next").onclick=function(){
+  var intro=document.getElementById("intro");intro.classList.add("out");
+  setTimeout(function(){intro.style.display="none";main.classList.add("on");document.documentElement.classList.add("on");window.scrollTo(0,0);hint.classList.add("on");obs()},1000)};
+function showGift(){var g=document.getElementById("gift");g.classList.add("show");g.onclick=openGift}
+function openGift(){
+  var g=document.getElementById("gift"),n=document.getElementById("note");
+  if(g.classList.contains("open"))return;
+  g.classList.add("open");burst(g);
+  setTimeout(function(){n.classList.add("on");setTimeout(function(){type(n.querySelector("p"),NOTE,38)},700)},800)}
+function burst(g){
+  var r=g.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.35,ee=["🌹","🥀","🖤","🦋","✨","🌸"];
+  for(var i=0;i<22;i++){(function(){
+    var e=document.createElement("div");e.textContent=ee[Math.floor(Math.random()*ee.length)];
+    e.style.cssText="position:fixed;z-index:4;pointer-events:none;font-size:"+(16+Math.random()*14)+"px;left:"+cx+"px;top:"+cy+"px";
+    document.body.appendChild(e);
+    var dx=(Math.random()-.5)*340,dy=-(100+Math.random()*220);
+    var an=e.animate([{transform:"translate(0,0) scale(.4)",opacity:1},{transform:"translate("+dx+"px,"+dy+"px) rotate("+(Math.random()*360)+"deg) scale(1)",opacity:1,offset:.6},{transform:"translate("+(dx*1.1)+"px,"+(dy+260)+"px) rotate(540deg)",opacity:0}],{duration:1800+Math.random()*900,easing:"ease-out"});
+    an.onfinish=function(){e.remove()}})()}}
+var em=["🌸","🥀","🌹","🦋","🖤","🕊️","🐾","🕸️","🌺"];
+for(var i=0;i<14;i++){var f=document.createElement("div");f.className="fl";f.textContent=em[i%em.length];f.style.left=(Math.random()*96)+"vw";f.style.animationDuration=(10+Math.random()*12)+"s";f.style.animationDelay=(-Math.random()*20)+"s";f.style.fontSize=(16+Math.random()*16)+"px";document.body.appendChild(f)}
+function bat(){
+  var e=document.createElement("div"),l=Math.random()<.5,d=9+Math.random()*9;
+  e.className="bat";e.style.top=(5+Math.random()*75)+"vh";e.style.fontSize=(22+Math.random()*26)+"px";
+  e.style.animation=(l?"flyL ":"flyR ")+d+"s linear forwards";
+  e.innerHTML='<i style="animation-duration:'+(0.5+Math.random()*0.8)+'s">🦇</i>';
+  document.body.appendChild(e);setTimeout(function(){e.remove()},d*1000+300)}
+setTimeout(bat,1500);setTimeout(bat,4000);setInterval(bat,2800);
 </script>
-
 </body>
 </html>
